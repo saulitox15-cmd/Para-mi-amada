@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Alisson ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%);
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            text-align: center;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            z-index: 10;
+            max-width: 85%;
+            animation: fadeIn 2s ease-in;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        h1 { color: #d63031; font-size: 2.5rem; }
+        p { font-size: 1.3rem; color: #444; line-height: 1.5; }
+        .corazon-flotante {
+            position: absolute;
+            bottom: -50px;
+            animation: flotar 8s linear infinite;
+            opacity: 0.7;
+            z-index: 1;
+        }
+        @keyframes flotar {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>¡Feliz día de San Valentín, mi amada Alisson! ❤️</h1>
+        <p>
+            Cada día a tu lado es un regalo, BABY. <br>
+            Tu sonrisa ilumina mi mundo y tu amor me inspira. <br>
+            Gracias por ser tú, por tu cariño y por cada momento. <br>
+            Eres la persona más maravillosa que he conocido. <br>
+            ¡Te amo con todo mi corazón!
+        </p>
+        <p style="font-size: 2rem;">🌹🌷🌸</p>
+    </div>
+
+    <script>
+        function crearEfecto() {
+            const items = ['❤️', '🌸', '🌹', '🌷', '✨', '💖', '🌼'];
+            const el = document.createElement('div');
+            el.className = 'corazon-flotante';
+            el.innerText = items[Math.floor(Math.random() * items.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.animationDuration = (Math.random() * 4 + 4) + 's';
+            el.style.fontSize = (Math.random() * 1 + 1) + 'rem';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 8000);
+        }
+        setInterval(crearEfecto, 300);
+    </script>
+</body>
+</html>
